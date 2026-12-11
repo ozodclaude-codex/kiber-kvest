@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>🔐 2-sayt: AES-128 Dekoder</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #020617; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .box { background: #0f172a; padding: 30px; border-radius: 16px; width: 100%; max-width: 440px; border: 1px solid #1e293b; }
+    h1 { margin: 0 0 10px; font-size: 20px; color: #38bdf8; }
+    input { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #34d399; font-size: 15px; margin-bottom: 12px; }
+    button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: bold; cursor: pointer; }
+    .res { margin-top: 16px; padding: 12px; border-radius: 8px; display: none; font-family: Consolas, monospace; }
+    .ok { background: #052e16; color: #4ade80; border: 1px solid #16a34a; }
+    .err { background: #450a0a; color: #f87171; border: 1px solid #dc2626; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🔐 2-sayt: Maxfiy Seyfni Ochish</h1>
+    <input type="text" id="pwd" placeholder="Parolni kiriting...">
+    <button id="btn" onclick="ochish()">🔓 1-saytdagi xabarni ochish</button>
+    <div id="res" class="res"></div>
+  </div>
+  <script>
+    // 2-BOSQICHDA OLGAN APPS SCRIPT HAVOLANGIZNI SHU YERGA QO'YING:
+    const GAS_URL = "https://script.google.com/macros/s/SIZNING_DEPLOY_ID/exec";
+    async function ochish() {
+      const pwd = document.getElementById("pwd").value.trim();
+      const btn = document.getElementById("btn");
+      const resBox = document.getElementById("res");
+      if (!pwd) return alert("Parol kiriting!");
+      btn.disabled = true;
+      btn.textContent = "⏳ Tekshirilmoqda...";
+      resBox.style.display = "none";
+      try {
+        const r = await fetch(GAS_URL, { method: "POST", body: JSON.stringify({ password: pwd }) });
+        const data = await r.json();
+        resBox.style.display = "block";
+        if (data.ok) {
+          resBox.className = "res ok";
+          resBox.innerHTML = "✅ <b>OCHILDI:</b><br>" + data.plaintext;
+        } else {
+          resBox.className = "res err";
+          resBox.textContent = "🚨 " + data.error;
+        }
+      } catch (e) {
+        resBox.style.display = "block";
+        resBox.className = "res err";
+        resBox.textContent = "❌ Ulanish xatosi: " + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔓 1-saytdagi xabarni ochish";
+      }
+    }
+  </script>
+</body>
+</html>
