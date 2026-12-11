@@ -7,6 +7,9 @@
     body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
     .card { background: #1e293b; padding: 32px; border-radius: 16px; max-width: 500px; border: 1px solid #334155; }
     h1 { color: #38bdf8; margin-top: 0; }
+    .cipher-box { margin-top: 20px; padding: 14px; border-radius: 10px; background: #052e16; border: 1px solid #16a34a; }
+    .cipher-box b { color: #4ade80; }
+    .cipher-box code { display: block; margin-top: 8px; color: #86efac; font-family: Consolas, monospace; font-size: 13px; word-break: break-all; }
   </style>
 </head>
 <body>
@@ -16,6 +19,15 @@
     <p>Uni ochish uchun <b>2-saytga</b> o‘ting va parolni kiriting.</p>
     <!-- YASHIRIN SHIFR (Hozircha sinov uchun tayyor shifr, paroli: ISFT_KRIPTO_2026) -->
     <div id="secret-payload" style="display:none;" data-cipher="00112233445566778899AABBCCDDEEFF:B471F5D1060765AFC3ECF52C8C74B10D5ED03AE1074B9B6F8B190DFB61092D5DA4F37E68F59C993BFDA3B5D273F65BB44973977277CBC80F54FAF2B47963EF8D"></div>
+    <!-- Shifrni sahifada ko'rsatish (data-cipher dan avtomatik olinadi) -->
+    <div class="cipher-box">
+      <b>🔒 Shifrlangan xabar (AES-128, IV:shifr):</b>
+      <code id="cipher-view"></code>
+    </div>
   </div>
+  <script>
+    document.getElementById("cipher-view").textContent =
+      document.getElementById("secret-payload").dataset.cipher;
+  </script>
 </body>
 </html>
